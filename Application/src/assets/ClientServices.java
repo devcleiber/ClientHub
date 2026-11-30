@@ -10,8 +10,8 @@ public class ClientServices {
         this.clients = new ArrayList<>();
     }
 
-    public void createClient() {
-        // Code to create a new client
+    public void createClient(ClientsData client) {
+        clients.add(client);
     }
 
     public void alterClient() {
@@ -19,7 +19,7 @@ public class ClientServices {
     }
 
     public void viewClientDetails() {
-        // Code to view client details
+        clientData.viewdata();
     }
 
     public void removeClient() {

@@ -19,12 +19,9 @@ public class Main {
             System.out.println("5. Exit");
             System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
             option = scanner.nextInt();
-            if (option < 1 || option > 5) {
-                System.out.println("Invalid option. Please select a valid option from the list.");
-            }
             switch (option) {
                 case 1:
-                    Services.createClient();
+                    Services.createClient(Data);
                     break;
                 case 2:
                     Services.alterClient();
