@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class ClientServices {
     private ArrayList<ClientsData> clients;
-    private ClientsData clientData;
 
     public ClientServices() {
         this.clients = new ArrayList<>();
@@ -27,8 +26,14 @@ public class ClientServices {
         return false;
     }
 
-    public void viewClientDetails() {
-        clientData.viewdata();
+    public void viewClientDetails(String id) {
+        for (ClientsData client : clients) {
+            if (client.getId().equals(id)) {
+                client.viewdata();
+                return;
+            }
+        }
+        System.out.println("Client not found.");
     }
 
     public boolean removeClient(String id) {

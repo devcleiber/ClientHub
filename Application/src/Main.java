@@ -5,7 +5,6 @@ import assets.ClientServices;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ClientsData client = new ClientsData("name", "email", "phoneNumber", "address");
         ClientServices services = new ClientServices();
         int option;
 
@@ -21,10 +20,26 @@ public class Main {
             option = scanner.nextInt();
             scanner.nextLine();
             switch (option) {
-                case 1:
-                    System.out.println("Creating a new client...");
-                    services.createClient(client);
+                case 1: {
+                    System.out.print("Name: ");
+                    String name = scanner.nextLine();
+
+                    System.out.print("Email: ");
+                    String email = scanner.nextLine();
+
+                    System.out.print("Phone number: ");
+                    String phoneNumber = scanner.nextLine();
+
+                    System.out.print("Address: ");
+                    String address = scanner.nextLine();
+
+                    ClientsData newClient = new ClientsData(name, email, phoneNumber, address);
+
+                    services.createClient(newClient);
+
+                    System.out.println("Client created. ID: " + newClient.getId());
                     break;
+                }
                 case 2: {
                     System.out.println("Enter the ID of the client to alter: ");
                     String id = scanner.nextLine();
@@ -43,9 +58,12 @@ public class Main {
                     }
                     break;
                 }
-                case 3:
-                    services.viewClientDetails();
+                case 3: {
+                    System.out.println("Enter the ID of the client to view details: ");
+                    String id = scanner.nextLine();
+                    services.viewClientDetails(id);
                     break;
+                }
                 case 4: {
                     System.out.print("Enter the ID of the client to remove: ");
                     String id = scanner.nextLine();
