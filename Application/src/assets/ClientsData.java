@@ -17,6 +17,10 @@ public class ClientsData {
         this.address = address;
     }
 
+    public String getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
     }
@@ -51,6 +55,7 @@ public class ClientsData {
 
     public void viewdata() {
         System.out.println("Client Data:");
+        System.out.println("ID: " + id);
         System.out.println("Name: " + name);
         System.out.println("Email: " + email);
         System.out.println("Phone Number: " + phoneNumber);
